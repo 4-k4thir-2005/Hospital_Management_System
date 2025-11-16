@@ -1,0 +1,150 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+body {
+  background: #f6f7fb;
+  color: #333;
+}
+header {
+  background: #0077b6;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+}
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  background: #caf0f8;
+  padding: 0.6rem;
+}
+.tab-btn {
+  border: none;
+  padding: 0.6rem 1.2rem;
+  background: #0077b6;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.tab-btn.active {
+  background: #023e8a;
+}
+main {
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+}
+section {
+  display: none;
+  width: 100%;
+  max-width: 700px;
+}
+section.active {
+  display: block;
+}
+h2 {
+  text-align: center;
+  margin-bottom: 1rem;
+  color: #0077b6;
+}
+form {
+  display: grid;
+  gap: 10px;
+  background: white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+label {
+  font-weight: bold;
+}
+input,
+select,
+button {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  width: 100%;
+}
+button {
+  background: #0077b6;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+button:hover {
+  background: #023e8a;
+}
+.list {
+  margin-top: 1rem;
+  display: grid;
+  gap: 10px;
+}
+.card {
+  background: white;
+  padding: 0.8rem;
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+.download-btn {
+  margin-top: 5px;
+  background: #2a9d8f;
+  padding: 5px;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  cursor: pointer;
+}
+footer {
+  text-align: center;
+  padding: 1rem;
+  background: #0077b6;
+  color: white;
+  margin-top: 2rem;
+}
+.subnav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+.sub-btn {
+  border: none;
+  padding: 0.4rem 1rem;
+  background: #0096c7;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.sub-btn.active {
+  background: #023e8a;
+}
+.ward-box {
+  text-align: center;
+  background: white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+.ward-box h3 {
+  color: #0077b6;
+  margin-bottom: 10px;
+}
+.ward-box p {
+  font-size: 1.1rem;
+  margin: 5px 0;
+}
+.ward-box button {
+  width: auto;
+  margin: 5px;
+}
+.msg {
+  text-align: center;
+  margin-top: 10px;
+  color: green;
+  font-weight: bold;
+}

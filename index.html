@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🏥 Hospital Management System</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css" />
+
+    <!-- jsPDF (CDN) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  </head>
+  <body>
+    <header><h1>🏥 Hospital Management System</h1></header>
+
+    <!-- Main Navigation -->
+    <nav>
+      <button class="tab-btn active" data-tab="patient">Patient Sector</button>
+      <button class="tab-btn" data-tab="hospital">Hospital Sector</button>
+    </nav>
+
+    <main>
+      <!-- PATIENT SECTOR -->
+      <section id="patient" class="active">
+        <div class="subnav">
+          <button class="sub-btn active" data-sub="appointmentMgt">
+            Appointment
+          </button>
+          <button class="sub-btn" data-sub="admissionMgt">
+            Ward Management
+          </button>
+        </div>
+
+        <!-- Appointment Section -->
+        <div id="appointmentMgt" class="sub-section active">
+          <h2>Appointment Booking</h2>
+          <form id="appointmentForm">
+            <label>Patient Name</label><input type="text" id="aname" required />
+            <label>Age</label><input type="number" id="aage" required />
+            <label>Gender</label>
+            <select id="agender" required>
+              <option value="">Select Gender</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
+            <label>Doctor Name</label><input type="text" id="adoctor" required />
+            <label>Appointment Date</label><input type="date" id="adate" required />
+            <label>Time</label><input type="time" id="atime" required />
+            <button type="submit">Book Appointment</button>
+          </form>
+          <div id="appointmentMsg" class="msg"></div>
+        </div>
+
+        <!-- Ward Management (Display Only) -->
+        <div id="admissionMgt" class="sub-section" style="display: none">
+          <h2>General Ward Management</h2>
+          <div class="ward-box">
+            <h3>🏨 General Ward</h3>
+            <p><strong>Total Beds:</strong> 10</p>
+            <p><strong>Available Beds:</strong> <span id="availableBeds">10</span></p>
+            <p><strong>Occupied Beds:</strong> <span id="occupiedBeds">0</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOSPITAL SECTOR -->
+      <section id="hospital">
+        <div class="subnav">
+          <button class="sub-btn active" data-sub="doctorMgt">Doctor Management</button>
+          <button class="sub-btn" data-sub="billingMgt">Billing</button>
+          <button class="sub-btn" data-sub="appointmentConfirmed">Appointment Confirmed</button>
+          <button class="sub-btn" data-sub="wardMgt">Ward Management</button>
+        </div>
+
+        <!-- Doctor Management -->
+        <div id="doctorMgt" class="sub-section active">
+          <h2>Doctor Management</h2>
+          <form id="doctorForm">
+            <label>Doctor Name</label><input type="text" id="dname" required />
+            <label>Specialization</label>
+            <select id="dspeciality" required>
+              <option value="">Select Specialization</option>
+              <option>Cardiologist</option>
+              <option>Neurologist</option>
+              <option>Orthopedic</option>
+              <option>Pediatrician</option>
+              <option>Dermatologist</option>
+              <option>General Physician</option>
+              <option>Gynecologist</option>
+            </select>
+            <button type="submit">Add Doctor</button>
+          </form>
+          <div id="doctorList" class="list"></div>
+        </div>
+
+        <!-- Billing -->
+        <div id="billingMgt" class="sub-section" style="display: none">
+          <h2>Billing Section</h2>
+          <form id="billForm">
+            <label>Patient Name</label><input type="text" id="bpatient" required />
+            <label>Number of Days Stayed</label><input type="number" id="bdays" required />
+            <label>Doctor Consultation Fee (₹)</label><input type="number" id="bdoctor" required />
+            <label>Meal Charges (₹)</label><input type="number" id="bmeal" required />
+            <label>Ward Charges (₹ per day)</label><input type="number" id="bward" required />
+            <label>Medicine Charges (₹)</label><input type="number" id="bmedicine" required />
+            <label><strong>Total Amount (₹)</strong></label><input type="number" id="btotal" readonly />
+            <button type="button" id="calcBtn">Calculate Total</button>
+            <button type="submit">Add Bill</button>
+          </form>
+          <div id="billList" class="list"></div>
+        </div>
+
+        <!-- Appointment Confirmed -->
+        <div id="appointmentConfirmed" class="sub-section" style="display: none">
+          <h2>Appointment Confirmed</h2>
+          <div id="confirmedList" class="list"></div>
+        </div>
+
+        <!-- Ward Management (Admit/Discharge) -->
+        <div id="wardMgt" class="sub-section" style="display: none">
+          <h2>Hospital Ward Management</h2>
+          <form id="wardForm">
+            <label>Patient Name</label><input type="text" id="wpname" required />
+            <button type="button" id="admitBtn">Admit</button>
+            <button type="button" id="dischargeBtn">Discharge</button>
+          </form>
+          <div id="wardList" class="list"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>© 2025 Hospital Management | Frontend Project</footer>
+
+    <!-- Your JS (deferred so DOM exists) -->
+    <script src="script.js" defer></script>
+  </body>
+</html>
